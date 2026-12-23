@@ -1,0 +1,8 @@
+{
+    "model": "Random Forest",
+    "accuracy_percentage": 29.88,
+    "macro_precision": 0.2295,
+    "macro_recall": 0.244,
+    "macro_f1_score": 0.2143,
+    "test_recordings": 502
+}

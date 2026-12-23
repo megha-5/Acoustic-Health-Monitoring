@@ -1,0 +1,8 @@
+
+flask
+librosa
+numpy
+scikit-learn
+joblib
+soundfile
+audioread

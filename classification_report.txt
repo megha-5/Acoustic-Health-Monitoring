@@ -1,0 +1,11 @@
+                     precision    recall  f1-score   support
+
+           COVID-19       0.32      0.09      0.14       102
+      healthy_cough       0.34      0.50      0.40       109
+    lower_infection       0.18      0.12      0.15       113
+obstructive_disease       0.00      0.00      0.00        35
+    upper_infection       0.31      0.50      0.38       143
+
+           accuracy                           0.30       502
+          macro avg       0.23      0.24      0.21       502
+       weighted avg       0.27      0.30      0.26       502

@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acoustic Health Monitoring</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d4ed8;
+        }
+
+        h2 {
+            color: #334155;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .upload-section {
+            background: #eff6ff;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            margin: 18px 0;
+            max-width: 100%;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 22px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .prediction {
+            color: #15803d;
+            font-size: 25px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .probability {
+            margin: 18px 0;
+        }
+
+        .bar {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 7px;
+        }
+
+        .fill {
+            height: 100%;
+            background: #2563eb;
+        }
+
+        .visualization {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff7ed;
+            border-radius: 8px;
+            color: #9a3412;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .history-table th {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .history-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .empty-history {
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 18px;
+            }
+
+            .history-table th,
+            .history-table td {
+                padding: 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Acoustic Health Monitoring</h1>
+
+    <p class="subtitle">
+        AI-Based Cough Audio Classification System
+    </p>
+
+    <!-- AUDIO UPLOAD -->
+
+    <div class="upload-section">
+
+        <h2>Upload Cough Recording</h2>
+
+        <p>Select a WAV audio recording for analysis.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="audio"
+                accept=".wav,audio/wav"
+                required
+            >
+
+            <br>
+
+            <button type="submit">
+                Analyse Audio
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- ERROR -->
+
+    {% if error %}
+
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+
+    {% endif %}
+
+    <!-- PREDICTION -->
+
+    {% if prediction %}
+
+        <div class="result">
+
+            <h2>Analysis Result</h2>
+
+            <p>Predicted annotation category:</p>
+
+            <div class="prediction">
+                {{ prediction }}
+            </div>
+
+        </div>
+
+        <!-- PROBABILITY SCORES -->
+
+        {% if probabilities %}
+
+            <div class="result">
+
+                <h2>Model Probability Scores</h2>
+
+                {% for item in probabilities %}
+
+                    <div class="probability">
+
+                        <strong>{{ item.name }}</strong>
+
+                        <span style="float:right">
+                            {{ item.value }}%
+                        </span>
+
+                        <div class="bar">
+                            <div
+                                class="fill"
+                                style="width: {{ item.value }}%">
+                            </div>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+                <p class="section-description">
+                    These are model probability estimates and
+                    should not be interpreted as medical certainty.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <!-- WAVEFORM -->
+
+        {% if waveform %}
+
+            <div class="result">
+
+                <h2>Audio Waveform Visualization</h2>
+
+                <p class="section-description">
+                    Displays audio amplitude changes over time.
+                </p>
+
+                <img
+                    src="{{ url_for('static', filename='waveform.png') }}?v={{ range(1000000)|random }}"
+                    class="visualization"
+                    alt="Audio waveform"
+                >
+
+            </div>
+
+        {% endif %}
+
+        <!-- MEL SPECTROGRAM -->
+
+        {% if spectrogram %}
+
+            <div class="result">
+
+                <h2>Mel Spectrogram Visualization</h2>
+
+                <p class="section-description">
+                    Represents the distribution of audio
+                    frequencies over time.
+                </p>
+
+                <img
+                    src="{{ url_for('static', filename='spectrogram.png') }}?v={{ range(1000000)|random }}"
+                    class="visualization"
+                    alt="Mel spectrogram"
+                >
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+    <!-- PREDICTION HISTORY -->
+
+    <div class="result">
+
+        <h2>Prediction History</h2>
+
+        <p class="section-description">
+            Previously analysed audio recordings and their
+            predicted annotation categories.
+        </p>
+
+        {% if history %}
+
+            <div class="table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Audio File</th>
+                            <th>Predicted Category</th>
+                            <th>Date and Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in history %}
+
+                            <tr>
+                                <td>{{ item.filename }}</td>
+                                <td>{{ item.prediction }}</td>
+                                <td>{{ item.date }}</td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-history">
+                No prediction history available yet.
+                Upload an audio recording to begin.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- DISCLAIMER -->
+
+    <div class="disclaimer">
+
+        <strong>Research Disclaimer:</strong>
+
+        This application is an academic research prototype
+        that classifies cough recordings into COUGHVID
+        annotation categories. It is not clinically validated
+        and must not be used for medical diagnosis or treatment.
+
+    </div>
+
+    <footer>
+        Acoustic Health Monitoring | Final Year Project
+    </footer>
+
+</div>
+
+</body>
+</html>

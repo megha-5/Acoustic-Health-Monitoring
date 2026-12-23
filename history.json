@@ -1,0 +1,27 @@
+[
+    {
+        "filename": "5ab08ae7-0124-4a60-a2dc-d4a0845cc55b.wav",
+        "prediction": "upper_infection",
+        "date": "23-12-2026 02:27:33 PM"
+    },
+    {
+        "filename": "5a0fe430-5054-4fe4-b2da-29824128b3a4.wav",
+        "prediction": "COVID-19",
+        "date": "23-12-2026 01:57:54 PM"
+    },
+    {
+        "filename": "0b03673a-28db-4e1c-aeb0-4fec88d977a1.wav",
+        "prediction": "lower_infection",
+        "date": "23-12-2026 01:54:20 PM"
+    },
+    {
+        "filename": "0c35e382-31cd-42cb-bc87-8a84b9c52a41.wav",
+        "prediction": "upper_infection",
+        "date": "23-12-2026 01:53:36 PM"
+    },
+    {
+        "filename": "sample_cough_converted.wav",
+        "prediction": "upper_infection",
+        "date": "23-12-2026 01:21:49 PM"
+    }
+]
